@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf2">
+    <meta name="description" content="مرح جيمز - ألعاب ممتعة وأسعار بسيطة لكل الأبطال الصغيرين.">
+    <title>مرح جيمز | اللعب أحلى معانا</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span>🎁</span>
+      <p>الفرحة بتبدأ من هنا — أسعار ألعابنا تبدأ من <strong>٢٠ جنيه</strong>!</p>
+      <span>🎈</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="مرح جيمز - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span class="brand-name">مرح <b>جيمز</b><small>اللعب أحلى معانا</small></span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">الألعاب</a>
+        <a href="#about">عن مرح جيمز</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button cart-trigger" id="cart-open" aria-label="فتح سلة التسوق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+          <span>السلة</span><b class="cart-count" id="cart-count">0</b>
+        </button>
+        <button class="admin-link" id="admin-open">دخول الإدارة</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="sparkle">✦</span> أهلاً بيك في عالم المرح</span>
+          <h1>اللعب أحلى<br>لما نلعب <span>سوا!</span></h1>
+          <p>ألعاب مبهجة، ضحكات كتير، وسعر يخلي الفرحة فرحتين. اختار لعبتك المفضلة وخلي يومك أحلى!</p>
+          <a class="primary-button" href="#products">اكتشف الألعاب <span aria-hidden="true">←</span></a>
+          <div class="hero-note"><span class="note-icon">✓</span> أسعار تبدأ من <strong>٢٠ جنيه</strong></div>
+        </div>
+        <div class="hero-art" aria-label="ألعاب ملونة للأطفال">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1000&q=85" alt="مجموعة ألعاب ملونة وممتعة">
+          </div>
+          <span class="float-shape shape-star">✦</span>
+          <span class="float-shape shape-heart">♥</span>
+          <span class="price-burst"><small>أسعار تبدأ من</small><strong>٢٠</strong><small>جنيه</small></span>
+          <span class="floating-toy">🧸</span>
+        </div>
+        <span class="hero-squiggle" aria-hidden="true">〰</span>
+      </section>
+
+      <section class="benefits" aria-label="مميزات مرح جيمز">
+        <div class="benefit"><span class="benefit-icon benefit-yellow">★</span><span><b>أسعار تناسبك</b><small>ألعاب تبدأ من ٢٠ جنيه</small></span></div>
+        <div class="benefit"><span class="benefit-icon benefit-pink">♡</span><span><b>اختيارات بتفرّح</b><small>ألعاب لكل الأبطال الصغيرين</small></span></div>
+        <div class="benefit"><span class="benefit-icon benefit-blue">☺</span><span><b>الفرحة مضمونة</b><small>لحظات حلوة في كل لعبة</small></span></div>
+      </section>
+
+      <section class="catalog section-wrap" id="products">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">اختار لعبتك المفضلة</span>
+            <h2>عالم من <span>المرح!</span></h2>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="product-search" type="search" placeholder="بتدور على إيه؟" aria-label="ابحث عن لعبة">
+          </label>
+        </div>
+        <div class="category-list" id="category-list" aria-label="تصنيفات الألعاب"></div>
+        <p class="catalog-status" id="catalog-status" role="status" hidden></p>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>مفيش ألعاب مطابقة لبحثك دلوقتي. جرّب كلمة تانية!</p>
+      </section>
+
+      <section class="joy-banner" id="about">
+        <span class="banner-star">✦</span>
+        <div><span class="eyebrow">اللعب حق كل طفل</span><h2>فرحة صغيرة، ذكريات <span>كبيرة!</span></h2><p>في مرح جيمز بنؤمن إن اللعب أحلى حاجة في الدنيا — وعشان كده بنقدم ألعاب بأسعار تبدأ من ٢٠ جنيه.</p></div>
+        <a href="#products" class="banner-button">يلا نلعب <span aria-hidden="true">←</span></a>
+        <span class="banner-toy" aria-hidden="true">🎈</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">م</span><span class="brand-name">مرح <b>جيمز</b><small>اللعب أحلى معانا</small></span></a>
+      <p>ضحكة حلوة ولعبة أحلى — كل يوم. <span>© <span id="year"></span> مرح جيمز</span></p>
+      <a href="#home">فوق تاني ↑</a>
+    </footer>
+
+    <div class="overlay" id="cart-overlay" hidden>
+      <button class="overlay-dismiss" data-close-cart aria-label="إغلاق السلة"></button>
+      <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="panel-heading"><div><span class="eyebrow">اختياراتك الحلوة</span><h2 id="cart-title">سلة التسوق</h2></div><button class="close-button" data-close-cart aria-label="إغلاق">×</button></div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span>🛒</span><b>السلة لسه فاضية!</b><p>يلا اختار لعبة تفرّحك.</p><button class="primary-button" data-close-cart>تصفّح الألعاب</button></div>
+        <div class="cart-summary" id="cart-summary">
+          <div><span>عدد الألعاب</span><b id="cart-subtotal">٠ جنيه</b></div>
+          <p>السعر حسب قيمة المنتجات في السلة.</p>
+          <button class="primary-button checkout-button" id="checkout-button">تأكيد الطلب <span aria-hidden="true">←</span></button>
+          <small>لتأكيد الطلب، تواصل معنا بعد تجهيز سلتك.</small>
+        </div>
+      </aside>
+    </div>
+
+    <div class="overlay modal-overlay" id="admin-overlay" hidden>
+      <button class="overlay-dismiss" data-close-admin aria-label="إغلاق لوحة الإدارة"></button>
+      <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <button class="close-button modal-close" data-close-admin aria-label="إغلاق">×</button>
+        <div id="admin-login">
+          <span class="admin-icon">🔐</span><span class="eyebrow">للمسؤولين فقط</span><h2 id="admin-title">دخول الإدارة</h2>
+          <p>سجّل الدخول بحساب مسؤول المتجر.</p>
+          <form id="admin-login-form">
+            <label for="admin-email">البريد الإلكتروني</label>
+            <input id="admin-email" type="email" autocomplete="username" required>
+            <label for="admin-password">كلمة المرور</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required>
+            <p class="form-error" id="login-error" role="alert"></p>
+            <button type="submit" class="primary-button">دخول لوحة الإدارة</button>
+          </form>
+        </div>
+        <div id="admin-dashboard" hidden>
+          <span class="eyebrow">إدارة المتجر</span><h2>الألعاب والمنتجات</h2>
+          <p class="admin-notice">تعديلات المنتجات تُحفظ في قاعدة بيانات المتجر وتظهر لجميع الزوار.</p>
+          <button class="primary-button add-product-button" id="add-product-button">＋ إضافة لعبة جديدة</button>
+          <div class="admin-product-list" id="admin-product-list"></div>
+          <button class="logout-button" id="admin-logout">تسجيل الخروج</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay modal-overlay" id="product-overlay" hidden>
+      <button class="overlay-dismiss" data-close-product aria-label="إغلاق نموذج المنتج"></button>
+      <section class="admin-modal product-modal" role="dialog" aria-modal="true" aria-labelledby="product-form-title">
+        <button class="close-button modal-close" data-close-product aria-label="إغلاق">×</button>
+        <span class="eyebrow">خلّي الفرحة تكبر</span><h2 id="product-form-title">إضافة لعبة</h2>
+        <form id="product-form">
+          <input type="hidden" id="product-id">
+          <label for="product-name">اسم اللعبة</label><input id="product-name" maxlength="60" required>
+          <label for="product-category">التصنيف</label><input id="product-category" maxlength="30" placeholder="مثال: ألعاب حركة" required>
+          <label for="product-description">وصف قصير</label><textarea id="product-description" maxlength="150" rows="2" required></textarea>
+          <label for="product-price">السعر بالجنيه المصري</label><input id="product-price" type="number" min="0.01" step="0.01" value="20" required>
+          <label for="product-image-url">رابط الصورة (اختياري)</label><input id="product-image-url" type="url" placeholder="https://...">
+          <label for="product-image-file">أو ارفع صورة من جهازك</label><input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp">
+          <img class="image-preview" id="image-preview" alt="معاينة صورة اللعبة" hidden>
+          <p class="form-error" id="product-error" role="alert"></p>
+          <button type="submit" class="primary-button">حفظ اللعبة</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
